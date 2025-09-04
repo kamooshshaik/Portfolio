@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shaik Kamoosh Baba - Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800;900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        /* Nav link highlighting */
+        .nav-link.active {
+            color: #4f46e5;
+            font-weight: 700;
+            position: relative;
+            text-shadow: 0 0 5px rgba(79, 70, 229, 0.5);
+            transition: color 0.3s ease-in-out;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 4px;
+            background-color: #4f46e5;
+            border-radius: 9999px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translateX(-50%) scaleX(1);
+                opacity: 1;
+            }
+            50% {
+                transform: translateX(-50%) scaleX(1.2);
+                opacity: 0.7;
+            }
+        }
+        
+        /* Fade-in animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+        .fade-in.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Button styles */
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .button-primary {
+            background-color: #4f46e5;
+            color: #fff;
+        }
+        .button-primary:hover {
+            background-color: #4338ca;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .button-secondary {
+            background-color: #374151;
+            color: #e5e7eb;
+        }
+        .button-secondary:hover {
+            background-color: #4b5563;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Subtle hover effect for project cards */
+        .card:hover {
+            transform: translateY(-5px);
+            transition: transform 0.3s ease-in-out;
+            box-shadow: 0 15px 20px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Ensure smooth font-smoothing */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Typing animation styles */
+        .typing-container {
+            display: inline-block;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid;
+            animation: blink-caret 0.75s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent }
+            50% { border-color: #4f46e5; }
+        }
+        
+        /* Accordion transition for work experience */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-content.expanded {
+            max-height: 500px; /* A value large enough to hold the content */
+            transition: max-height 0.5s ease-in;
+        }
+        
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(17, 24, 39, 0.8); /* Dark overlay */
+            background-image: url('assets/images/background-about.jpg');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.3; /* Adjust opacity as needed */
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 font-inter min-h-screen">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-gray-900 bg-opacity-80 backdrop-filter backdrop-blur-lg shadow-sm transition-all duration-300">
+        <nav class="container mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="text-3xl md:text-4xl font-extrabold text-indigo-400 tracking-tight">Kamoosh.</a>
+            <div id="nav-links" class="flex space-x-4 md:space-x-6 font-semibold text-base md:text-lg">
+                <a href="#about" class="nav-link hover:text-indigo-400 transition-colors duration-300">About</a>
+                <a href="#academics" class="nav-link hover:text-indigo-400 transition-colors duration-300">Academics</a>
+                <a href="#skills" class="nav-link hover:text-indigo-400 transition-colors duration-300">Skills</a>
+                <a href="#projects" class="nav-link hover:text-indigo-400 transition-colors duration-300">Projects</a>
+                <a href="#experience" class="nav-link hover:text-indigo-400 transition-colors duration-300">Experience</a>
+                <a href="#por" class="nav-link hover:text-indigo-400 transition-colors duration-300">Responsibility</a>
+                <a href="#certifications" class="nav-link hover:text-indigo-400 transition-colors duration-300">Certifications</a>
+                <a href="#contact" class="nav-link hover:text-indigo-400 transition-colors duration-300">Contact</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="about" class="py-32 md:py-48 relative overflow-hidden flex items-center justify-center fade-in">
+            <div class="hero-background"></div>
+            <div class="container mx-auto px-6 z-10">
+                <div class="flex flex-col-reverse md:flex-row items-center justify-between md:gap-16">
+                    <div class="w-full md:w-1/2 text-center md:text-left mt-12 md:mt-0">
+                        <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-4">
+                            Hello, I'm <span class="text-indigo-400 typing-container" id="typing-name"></span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-gray-400 mb-6">
+                            Final Year M.Tech Student in Geo-Informatics at IIT Kanpur
+                        </p>
+                        <p class="text-gray-300 mb-8 max-w-lg mx-auto md:mx-0">
+                            With expertise in Civil Engineering, Geo-informatics, and Data Science, I leverage technology to build robust and data-driven solutions.
+                        </p>
+                        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                            <a href="https://linkedin.com/in/kamooshshaik" target="_blank" class="button button-primary">
+                                <i class="fab fa-linkedin-in mr-2"></i> LinkedIn
+                            </a>
+                            <a href="https://github.com/kamooshshaik" target="_blank" class="button button-secondary">
+                                <i class="fab fa-github mr-2"></i> GitHub
+                            </a>
+                            <a href="mailto:kamooshsb24@iitk.ac.in" class="button button-secondary">
+                                <i class="fas fa-envelope mr-2"></i> Email Me
+                            </a>
+                            <a href="assets/resume/Kamoosh_Master_Resume__Orig.pdf" download class="button button-secondary">
+                                <i class="fas fa-download mr-2"></i> Download CV
+                            </a>
+                        </div>
+                    </div>
+                    <div class="w-full md:w-1/2 flex justify-center md:justify-end">
+                        <img src="assets/images/profile-placeholder.png" onerror="this.src='https://placehold.co/600x600/4f46e5/ffffff?text=Your+Photo'" alt="Shaik Kamoosh Baba" class="w-64 h-64 md:w-80 md:h-80 object-cover rounded-full shadow-2xl transition-transform duration-500 transform-gpu hover:scale-105" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Qualifications -->
+        <section id="academics" class="py-24 bg-gray-800 fade-in">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-white">Academic Qualifications</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-gray-700 p-8 rounded-xl shadow-lg card fade-in border border-gray-600 hover:border-indigo-400 transition-colors">
+                        <h3 class="text-xl font-bold text-indigo-400">M.Tech - GI</h3>
+                        <p class="text-sm font-semibold text-gray-400">Indian Institute of Technology, Kanpur</p>
+                        <p class="text-xs text-gray-500 mt-2">(2024 - Present)</p>
+                    </div>
+                    <div class="bg-gray-700 p-8 rounded-xl shadow-lg card fade-in border border-gray-600 hover:border-indigo-400 transition-colors">
+                        <h3 class="text-xl font-bold text-indigo-400">B.Tech - CE</h3>
+                        <p class="text-sm font-semibold text-gray-400">Gayatri Vidya Parishad College of Engineering (A)</p>
+                        <p class="text-xs text-gray-500 mt-2">(2018 - 21)</p>
+                    </div>
+                    <div class="bg-gray-700 p-8 rounded-xl shadow-lg card fade-in border border-gray-600 hover:border-indigo-400 transition-colors">
+                        <h3 class="text-xl font-bold text-indigo-400">Diploma in Civil</h3>
+                        <p class="text-sm font-semibold text-gray-400">Government Polytechnic College Visakhapatnam</p>
+                        <p class="text-xs text-gray-500 mt-2">(2015 - 2018)</p>
+                    </div>
+                    <div class="bg-gray-700 p-8 rounded-xl shadow-lg card fade-in border border-gray-600 hover:border-indigo-400 transition-colors">
+                        <h3 class="text-xl font-bold text-indigo-400">Secondary (X)</h3>
+                        <p class="text-sm font-semibold text-gray-400">St. Peter's High School</p>
+                        <p class="text-xs text-gray-500 mt-2">(2015)</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-24 bg-gray-900 fade-in">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-12 text-white">My Expertise</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg card border border-gray-700 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Geoinformatics</h3>
+                        <ul class="text-gray-300 list-none p-0">
+                            <li>ArcGIS Pro, QGIS</li>
+                            <li>GAMIT/GLOBK</li>
+                            <li>GNSS Data Processing</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg card border border-gray-700 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Civil & Structural</h3>
+                        <ul class="text-gray-300 list-none p-0">
+                            <li>ETABS, SAFE, AutoCAD</li>
+                            <li>Project Management</li>
+                            <li>Construction Supervision</li>
+                        </ul>
+                    </div>
+                    <div class="bg-gray-800 p-8 rounded-xl shadow-lg card border border-gray-700 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-2xl font-semibold text-indigo-400 mb-4">Data Science</h3>
+                        <ul class="text-gray-300 list-none p-0">
+                            <li>Python, SQL, MATLAB</li>
+                            <li>ML Models (Random Forest, U-Net)</li>
+                            <li>Power BI, Tableau</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24 bg-gray-800 fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Featured Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Project Card: Brain Tumor Segmentation -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-braintumor.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=Medical+AI+Project'" alt="Brain Tumor Segmentation Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Brain Tumor Segmentation using Deep Learning</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Used an Enhanced 3D U-Net with Attention Gates on the BraTS-GOAT 2025 dataset, achieving a validation accuracy of 92.4% and an overall Dice score of ~0.78.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Medical AI</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">TensorFlow</span>
+                        </div>
+                    </div>
+                    <!-- Project Card: Vendor Performance Data Analytics -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-vendor.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=Data+Analytics+Project'" alt="Vendor Performance Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Vendor Performance Data Analytics</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Designed an end-to-end pipeline using SQL, Python, and Power BI. Identified top vendors, cost savings from bulk orders, and unsold inventory.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Data Analytics</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">SQL</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Power BI</span>
+                        </div>
+                    </div>
+                    <!-- Project Card: Concrete Mix Prediction -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-concrete.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=Concrete+ML+Project'" alt="Concrete Mix Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Concrete Mix Strength Prediction using ML</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Built a Random Forest model with a leakage-safe pipeline to predict 7-day compressive strength, achieving an $R^2$ of 0.918 on the test set.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Machine Learning</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Random Forest</span>
+                        </div>
+                    </div>
+                    <!-- New Project: Land Use and Land Cover -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-lulc.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=LULC+Change+Detection'" alt="LULC Change Detection Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Land Use and Land Cover Change Detection</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Analyzed LULC changes over a 9-year period (2014-2023) using multi-temporal Sentinel satellite data for the IIT Kanpur campus.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Geoinformatics</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">GIS</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Remote Sensing</span>
+                        </div>
+                    </div>
+                    <!-- New Project: Survey Camp -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-survey.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=Geospatial+Mapping'" alt="Survey Camp Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">Survey Camp: Geospatial Mapping</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Conducted a comprehensive geospatial mapping of the IIT Kanpur campus using GNSS receivers, Total Station, and LiDAR.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Geoinformatics</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Surveying</span>
+                            <span class="bg-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">LiDAR</span>
+                        </div>
+                    </div>
+                    <!-- New Project: House Price Prediction -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <img src="assets/images/project-house.jpg" onerror="this.src='https://placehold.co/600x400/818cf8/ffffff?text=House+Price+Prediction'" alt="House Price Prediction Project" class="rounded-md mb-4 w-full h-48 object-cover"/>
+                        <h3 class="text-xl font-semibold mb-2 text-white">House Price Prediction using ML</h3>
+                        <p class="text-gray-300 text-sm mb-4">
+                            Processed 14,619 house records and deployed a Gradient Boosting model to achieve a test $R^2$ of 0.907 with a Streamlit web app.
+                        </p>
+                        <div class="flex flex-wrap gap-2 text-xs">
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Machine Learning</span>
+                            <span class="bg-indigo-700 text-indigo-100 font-semibold px-2 py-1 rounded-full">Streamlit</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24 bg-gray-900 fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Work Experience</h2>
+                <div class="space-y-6">
+                    <!-- Dalmia Cement -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-8 card border border-gray-700 fade-in">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center cursor-pointer accordion-toggle" data-target="dalmia-details">
+                            <h3 class="text-2xl font-bold text-white">Dalmia Cement Bharat Ltd (DCBL)</h3>
+                            <span class="text-gray-400 text-sm">Oct 2021 - Dec 2023</span>
+                        </div>
+                        <div id="dalmia-details" class="accordion-content">
+                            <p class="text-lg font-medium text-indigo-400 mt-4">Graduate Engineer Trainee → Executive Engineer</p>
+                            
+                            <h4 class="text-xl font-semibold text-white mt-4 mb-2">Sattur Grinding Unit Project | Assistant Section In-charge</h4>
+                            <p class="text-gray-400 text-sm mb-4">(Oct 2021 – Jun 2023)</p>
+                            <ul class="list-disc list-inside space-y-2 text-gray-300">
+                                <li>Supervised and monitored major industrial structures, ensuring project schedule and quality compliance.</li>
+                                <li>Performed topographic surveying, drawing review, and billing verification.</li>
+                            </ul>
+
+                            <h4 class="text-xl font-semibold text-white mt-4 mb-2">Umrangso Clinkerization Project | Section In-charge Silos</h4>
+                            <p class="text-gray-400 text-sm mb-4">(Jul 2023 – Dec 2023)</p>
+                            <ul class="list-disc list-inside space-y-2 text-gray-300">
+                                <li>Supervised Cement & Blending Silo construction using slipform technology in seismic-prone terrain.</li>
+                                <li>Coordinated site execution, managed resources, and performed quality audits.</li>
+                            </ul>
+                            
+                            <h4 class="text-xl font-semibold text-white mt-4 mb-2">Core Responsibilities</h4>
+                            <ul class="list-disc list-inside space-y-2 text-gray-300">
+                                <li>Project Planning & Execution: Prepared schedules and ensured timely delivery.</li>
+                                <li>Structural Supervision: Supervised silos, mill buildings, and other structures.</li>
+                                <li>Quality & Safety Management: Implemented QA/QC checklists and conducted toolbox talks.</li>
+                                <li>Surveying & Drawings: Executed topographic surveys and reviewed/issued drawings.</li>
+                                <li>Cost Control & Billing: Verified contractor bills and managed procurement.</li>
+                                <li>Stakeholder Coordination: Collaborated with project teams to resolve issues.</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- NCCBM Training -->
+                    <div class="bg-gray-800 rounded-xl shadow-lg p-8 card border border-gray-700 fade-in">
+                        <div class="flex flex-col md:flex-row justify-between items-start md:items-center cursor-pointer accordion-toggle" data-target="nccbm-details">
+                            <h3 class="text-2xl font-bold text-white">National Council for Cement and Building Materials (NCCBM)</h3>
+                            <span class="text-gray-400 text-sm">Mar 2022 - Apr 2022</span>
+                        </div>
+                        <div id="nccbm-details" class="accordion-content">
+                            <p class="text-lg font-medium text-indigo-400 mt-4">Training: Cement Manufacturing Technology</p>
+                            <ul class="list-disc list-inside space-y-2 text-gray-300">
+                                <li>Completed a 5-week training course to gain knowledge of modern cement manufacturing processes and quality standards.</li>
+                                <li>The training enhanced on-site execution skills and complemented theoretical understanding.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Positions of Responsibility -->
+        <section id="por" class="py-24 bg-gray-800 fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Positions of Responsibility</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- POR Card: Department Placement Coordinator -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Department Placement Coordinator</h3>
+                        <p class="text-gray-400 text-sm">Students’ Placement Office (SPO) | IIT Kanpur</p>
+                    </div>
+                    <!-- POR Card: Student Guide -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Student Guide</h3>
+                        <p class="text-gray-400 text-sm">Institute Counselling Service (ICS) | IIT Kanpur</p>
+                    </div>
+                    <!-- POR Card: Events Secretary -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Events Secretary</h3>
+                        <p class="text-gray-400 text-sm">Society of Civil Engineering (SOCE) | IIT Kanpur</p>
+                    </div>
+                    <!-- POR Card: Teaching Assistant -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Teaching Assistant</h3>
+                        <p class="text-gray-400 text-sm">Civil Engineering | IIT Kanpur</p>
+                    </div>
+                    <!-- POR Card: Assistant Section In-charge -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Assistant Section In-charge</h3>
+                        <p class="text-gray-400 text-sm">Dalmia Cement Bharat Ltd (DCBL)</p>
+                    </div>
+                    <!-- POR Card: Secretary, Vidhyadhaan -->
+                    <div class="bg-gray-700 rounded-xl shadow-lg p-6 card border border-gray-600 hover:border-indigo-400 transition-colors fade-in">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Secretary, Vidhyadhaan</h3>
+                        <p class="text-gray-400 text-sm">GVPCOE Social Club</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Certifications Section -->
+        <section id="certifications" class="py-24 bg-gray-900 fade-in">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl md:text-4xl font-bold text-center mb-12 text-white">Certifications & Courses</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Google Project Management</h3>
+                        <p class="text-gray-400 text-sm mt-1">Google Career Certificates (Coursera)</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Google Data Analytics</h3>
+                        <p class="text-gray-400 text-sm mt-1">Google Career Certificates (Coursera)</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Machine Learning</h3>
+                        <p class="text-gray-400 text-sm mt-1">Stanford University (Coursera)</p>
+                    </div>
+                     <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">GenAI Powered Data Analytics</h3>
+                        <p class="text-gray-400 text-sm mt-1">TATA (Forage)</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Learn to Code in Python 3</h3>
+                        <p class="text-gray-400 text-sm mt-1">Learn IT University</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">AutoCAD Training Program</h3>
+                        <p class="text-gray-400 text-sm mt-1">Indo-German Institute of Advanced Technology</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">BIM Workshop</h3>
+                        <p class="text-gray-400 text-sm mt-1">JNTUK, in association with IIT Bombay</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Structural and Foundation Analysis</h3>
+                        <p class="text-gray-400 text-sm mt-1">Skyfi Labs</p>
+                    </div>
+                    <div class="bg-gray-800 p-6 rounded-xl shadow-lg card border border-gray-700 fade-in">
+                        <h3 class="text-xl font-semibold text-indigo-400">Basic Fire Safety Program</h3>
+                        <p class="text-gray-400 text-sm mt-1">Usha Fire Safety Equipments Pvt. Ltd</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 bg-gray-800 fade-in">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-8 text-white">Get in Touch</h2>
+                <p class="text-lg text-gray-300 mb-8 max-w-xl mx-auto">
+                    I'm open to discussing opportunities in Civil, Geo-informatics, and Data Science. Feel free to connect.
+                </p>
+                <div class="bg-gray-700 p-8 rounded-xl shadow-lg inline-block w-full max-w-2xl card border border-gray-600 fade-in">
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block text-left text-gray-300 mb-2 font-semibold">Name</label>
+                            <input type="text" id="name" name="name" required class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="company" class="block text-left text-gray-300 mb-2 font-semibold">Company</label>
+                            <input type="text" id="company" name="company" class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="designation" class="block text-left text-gray-300 mb-2 font-semibold">Designation</label>
+                            <input type="text" id="designation" name="designation" class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                        </div>
+                        <div>
+                            <label for="reason" class="block text-left text-gray-300 mb-2 font-semibold">Reason for Contact</label>
+                            <textarea id="reason" name="reason" rows="4" required class="w-full px-4 py-3 bg-gray-800 text-white border border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="button button-primary">Send Message</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-6 text-center text-sm">
+        <p>&copy; 2025 Shaik Kamoosh Baba. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Typing Animation
+            const nameEl = document.getElementById('typing-name');
+            const nameText = 'Shaik Kamoosh Baba';
+            let i = 0;
+            const typingSpeed = 100;
+
+            function typeWriter() {
+                if (i < nameText.length) {
+                    nameEl.textContent += nameText.charAt(i);
+                    i++;
+                    setTimeout(typeWriter, typingSpeed);
+                }
+            }
+            typeWriter();
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('#nav-links a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animated');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in, .card').forEach(element => {
+                observer.observe(element);
+            });
+
+            // Intersection Observer for header link highlighting
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const highlightOptions = {
+                rootMargin: '-50% 0px -50% 0px',
+                threshold: 0
+            };
+            const highlightObserver = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    const id = entry.target.id;
+                    const navLink = document.querySelector(`.nav-link[href="#${id}"]`);
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => link.classList.remove('active'));
+                        navLink.classList.add('active');
+                    }
+                });
+            }, highlightOptions);
+
+            sections.forEach(section => {
+                highlightObserver.observe(section);
+            });
+            
+            // Accordion functionality for work experience
+            document.querySelectorAll('.accordion-toggle').forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const target = document.getElementById(toggle.dataset.target);
+                    const isExpanded = target.classList.contains('expanded');
+                    document.querySelectorAll('.accordion-content').forEach(content => {
+                        content.classList.remove('expanded');
+                    });
+                    if (!isExpanded) {
+                        target.classList.add('expanded');
+                    }
+                });
+            });
+            
+            // Handle Contact Form Submission (Placeholder)
+            const contactForm = document.getElementById('contact-form');
+            contactForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                console.log('Form submission intercepted. This is a placeholder for a functional contact form.');
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
